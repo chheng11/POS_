@@ -1,0 +1,165 @@
+PAGE & PARCEL POS — START HERE
+================================
+
+WHAT IS NEW
+-----------
+- Sign-in for three kinds of people:
+  Administrator  -> everything, including team accounts
+  Manager        -> checkout, inventory, photos, reports
+  Staff          -> checkout only
+
+- Product photos can be uploaded from the item editor.
+- The login page uses the shop accounts, not a shared password.
+
+WHERE THE CODE IS
+-----------------
+Keep all of these files together in one folder. Do not move only one file.
+
+This is the current folder:
+C:\Users\chh\Documents\deepseek-harness\default-workspace
+
+If you copy the project somewhere else, copy the WHOLE folder.
+Example: copy it to C:\POS
+
+
+RUN IT ON THIS COMPUTER
+-----------------------
+The easiest way:
+
+1. Open this folder in File Explorer.
+2. Double-click: START-POS.bat
+3. Wait a few seconds. Your browser should open the POS automatically.
+4. Keep the black command window open while using the POS.
+5. To stop, click the black window and press Ctrl+C, or close the window.
+
+If the browser does not open, open Chrome/Edge and go to:
+
+    http://127.0.0.1:8765
+
+
+FIRST SIGN-IN
+-------------
+These starter accounts are created automatically the first time:
+
+    admin    / admin123      Administrator
+    manager  / manager123    Manager
+    staff    / staff123      Staff
+
+IMPORTANT: Change these passwords after the first sign-in.
+  - Tap your name at the top right.
+  - Open "Your account".
+  - Use "Change your password".
+An administrator can also reset another person's password from Team.
+
+If you ever forget the admin password on a demo/brand-new install,
+stop the POS, delete data\pos.db, and start again. That destroys all
+shop data, so only do it when you mean it.
+
+
+HOW TO ADD A PRODUCT PHOTO
+--------------------------
+1. Sign in as admin or manager.
+2. Open Inventory.
+3. Click "Add item" or "Edit" on an item.
+4. In the Product photo box, click "Choose photo".
+5. Choose a JPG, PNG, or WebP image from your computer.
+6. Check the preview, then click "Save item".
+7. The photo appears on the Sell cards and in the Inventory list.
+
+To replace a photo: Edit the item -> "Change photo" -> Save item.
+To remove a photo: Edit the item -> "Remove" -> Save item.
+
+The app shrinks photos automatically. The original file is NOT stored;
+the prepared copy is kept inside data\pos.db, so it is included when
+you back up that database.
+
+
+WHO CAN DO WHAT
+---------------
+Administrator:
+  - Sell
+  - Inventory, stock, product photos
+  - Reports and cash drawer
+  - Team accounts and roles
+
+Manager:
+  - Sell
+  - Inventory, stock, product photos
+  - Reports and cash drawer
+  - Cannot manage team accounts
+
+Staff:
+  - Sell and reprint the receipt
+  - Cannot see Inventory, Reports, or Team
+
+The server enforces these rules. Hiding a menu is not the only protection.
+
+
+RUN IT ON ANOTHER COMPUTER
+--------------------------
+1. Install Python 3.10 or newer from:
+   https://www.python.org/downloads/windows/
+2. During installation, tick "Add python.exe to PATH".
+3. Copy this whole project folder to the other computer (for example C:\POS).
+4. Double-click START-POS.bat.
+5. Sign in with the starter accounts above and change the passwords.
+
+
+WHERE IS MY SHOP DATA?
+----------------------
+Accounts, products, product photos, sales, and reports are stored in:
+
+    data\pos.db
+
+Back it up by stopping the POS first, then copying the data folder.
+Do not edit or delete the database unless you intentionally want to
+start over.
+
+For a real fresh shop (no demo products):
+1. Stop the POS.
+2. Delete data\pos.db (only if you do not need its data).
+3. In PowerShell run:
+
+   $env:POS_SEED_DEMO = "0"
+   py -3 app.py --open
+
+This keeps the four standard categories and the three starter accounts,
+but removes the fictional demo products.
+
+
+IF SOMETHING DOES NOT START
+---------------------------
+- If a black window opens and closes instantly, open PowerShell in this
+  folder and run:
+
+      py -3 app.py
+
+  Read the last error line. Most often Python is not installed.
+- If port 8765 is already in use, a copy is already running. Open:
+  http://127.0.0.1:8765
+- If PowerShell says "running scripts is disabled", use START-POS.bat
+  instead of run.ps1. The .bat file does not require that permission.
+- To stop a server you cannot see, close its black command window or press
+  Ctrl+C in that window.
+
+
+WHERE TO EDIT THINGS
+--------------------
+Open the folder in VS Code or any text editor.
+
+    static\index.html   screens, login, dialogs
+    static\styles.css   colors, fonts, layout, responsive design
+    static\app.js       login flow, checkout, scanner, cart, photos, roles
+    auth.py             users, roles, permissions, sessions
+    security.py         password hashing and image validation
+    service.py          prices, stock, checkout transaction, reports, photos
+    app.py              local server, auth gate, API routes
+    schema.sql          database tables
+    config.py           shop name, currency, starter accounts, sessions
+    receipt.py          80 mm receipt layout
+
+After editing HTML/CSS/JS, refresh the browser.
+After editing a .py file, stop the POS in the black window and run it again.
+
+For full setup, configuration, printer, backup, and integration notes,
+read README.md.

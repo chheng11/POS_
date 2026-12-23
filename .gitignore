@@ -1,0 +1,20 @@
+# Runtime data and local artefacts
+data/
+*.db
+*.db-wal
+*.db-shm
+.tmp-tests/
+__pycache__/
+*.py[cod]
+
+# Local visual-test artefacts
+screenshots/chrome-profile*/
+static/__harness.html
+static/__role_probe.html
+static/__printtest.html
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
